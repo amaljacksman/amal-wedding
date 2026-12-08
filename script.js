@@ -52,17 +52,3 @@ function updateCountdowns() {
 }
 
 updateCountdowns();
-
-const wishesForm = document.querySelector("#wishes-form");
-wishesForm?.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const name = wishesForm.elements.namedItem("name");
-  const message = wishesForm.elements.namedItem("message");
-  for (const field of [name, message]) {
-    field.value = field.value.trim();
-  }
-  if (!wishesForm.reportValidity()) return;
-
-  const text = `Wedding wishes for Amal & Angel\n\n${message.value}\n\nFrom ${name.value}`;
-  window.location.assign(`https://wa.me/917356649611?text=${encodeURIComponent(text)}`);
-});
