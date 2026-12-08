@@ -10,17 +10,30 @@ const observer = new IntersectionObserver(
 
 document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
 
-const countdowns = Array.from(document.querySelectorAll("[data-countdown]"), (element) => ({
-  element,
-  display: element.querySelector("strong"),
-  startsAt: Date.parse(document.querySelector(element.dataset.countdown).dateTime),
-}));
+const countdowns = Array.from(document.querySelectorAll("[data-countdown]"), (element) => {
+  const display = element.querySelector("strong");
+  const values = ["Days", "Hours", "Minutes", "Seconds"].map((label) => {
+    const unit = document.createElement("span");
+    unit.className = "countdown-unit";
+    const value = document.createElement("span");
+    const caption = document.createElement("small");
+    caption.textContent = label;
+    unit.append(value, caption);
+    display.append(unit);
+    return value;
+  });
+  return {
+    element,
+    values,
+    startsAt: Date.parse(document.querySelector(element.dataset.countdown).dateTime),
+  };
+});
 
 function updateCountdowns() {
   const now = Date.now();
   let hasUpcomingEvent = false;
 
-  for (const { element, display, startsAt } of countdowns) {
+  for (const { element, values, startsAt } of countdowns) {
     const secondsLeft = Math.ceil((startsAt - now) / 1000);
     element.hidden = secondsLeft <= 0;
     if (element.hidden) continue;
@@ -30,7 +43,9 @@ function updateCountdowns() {
     const hours = Math.floor(secondsLeft / 3600) % 24;
     const minutes = Math.floor(secondsLeft / 60) % 60;
     const seconds = secondsLeft % 60;
-    display.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    [days, hours, minutes, seconds].forEach((value, index) => {
+      values[index].textContent = String(value).padStart(2, "0");
+    });
   }
 
   if (hasUpcomingEvent) window.setTimeout(updateCountdowns, 1000);
