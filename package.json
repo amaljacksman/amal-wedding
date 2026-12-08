@@ -1,0 +1,11 @@
+{
+  "name": "amals-wedding",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler pages deploy . --project-name amals-wedding"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

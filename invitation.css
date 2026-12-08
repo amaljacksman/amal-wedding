@@ -1,0 +1,26 @@
+:root {
+  --forest: #f3e3d9;
+  --forest-deep: #e9d1c2;
+  --sage: #ad7869;
+  --blush: #8b5142;
+  --cream: #fff9f2;
+  --ink: #492f28;
+  --gold: #8d5645;
+}
+
+.site-header, .hero, .details, footer { color: var(--ink); }
+.hero { background: radial-gradient(circle at 50% 42%, #fffaf4 0, var(--forest) 52%, var(--forest-deep) 100%); }
+.hero::before { border-color: transparent; }
+.leaf { background: #cfa29235; }
+.quote-card { background: #f1dcd1; }
+.quote-card::after { border-color: #ad78694d; }
+.celebrate-copy > p:last-child, .quote-card > p,
+.details-copy, .detail-grid p, .closing > p:last-child { color: #684a41; }
+.detail-grid, .detail-grid article + article { border-color: #ad78694d; }
+.hero .button, .venue-links .button { border-color: #ad7869; }
+.hero .button:hover, .hero .button:focus-visible,
+.venue-links .button:hover, .venue-links .button:focus-visible {
+  color: var(--cream);
+  background: var(--ink);
+}
+.closing { background: linear-gradient(135deg, var(--cream), #f1dfd4); }
