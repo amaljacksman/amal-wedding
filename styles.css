@@ -60,6 +60,11 @@ blockquote { position: relative; z-index: 1; margin: 0; font-family: var(--serif
 .details-inner { max-width: 1050px; margin: auto; }
 .betrothal { background: var(--forest-deep); }
 .calendar-button { margin-top: 1.5rem; }
+.countdown { margin: 1.5rem auto; }
+.countdown span, .countdown strong { display: block; }
+.countdown span { color: var(--blush); font-size: .78rem; }
+.countdown strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.venue-direction { display: inline-block; margin-top: .6rem; font-size: .85rem; text-underline-offset: .2em; }
 .section-kicker.light { color: var(--blush); }
 .details h2 { max-width: 800px; margin-inline: auto; }
 .details-copy { max-width: 610px; margin: 0 auto 4rem; color: #c9d6d1; font-size: 1.05rem; }
