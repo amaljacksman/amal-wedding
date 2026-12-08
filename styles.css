@@ -84,6 +84,12 @@ blockquote { position: relative; z-index: 1; margin: 0; font-family: var(--serif
 .closing-names { margin: 0; font-family: var(--serif); font-size: clamp(3.5rem, 9vw, 7.5rem); line-height: 1; }
 .closing-names i { color: var(--gold); font-size: .65em; }
 .closing > p:last-child { color: #68766f; }
+.wishes-form { display: grid; gap: .6rem; width: min(100%, 28rem); margin: 3rem auto 0; text-align: left; }
+.wishes-form h2 { font-size: clamp(2rem, 5vw, 3rem); text-align: center; }
+.wishes-form input, .wishes-form textarea { width: 100%; padding: .65rem .8rem; border: 1px solid #8b9b93; border-radius: .5rem; background: white; color: var(--ink); font: inherit; }
+.wishes-form textarea { resize: vertical; }
+.wishes-form button { justify-self: start; margin-top: .5rem; background: var(--forest); color: white; cursor: pointer; }
+.wishes-form button:hover, .wishes-form button:focus-visible { border-color: var(--forest); background: white; color: var(--forest); }
 .contact-button { position: fixed; z-index: 20; right: max(1.5rem, env(safe-area-inset-right)); bottom: max(1.75rem, env(safe-area-inset-bottom)); display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #25d366; color: white; font-size: 1.65rem; line-height: 1; text-decoration: none; box-shadow: 0 4px 15px rgba(37, 211, 102, .4); }
 .contact-button:hover, .contact-button:focus-visible { background: #128c7e; }
 .contact-button:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
